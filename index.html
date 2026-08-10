@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Academy | Next-Gen University & College UI</title>
+  <meta name="description" content="Modern, premium, glassmorphism school and university UI with interactive courses, admissions, and student portal.">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandPrimary: '#2563EB',
+            brandSecondary: '#7C3AED',
+            brandAccent: '#06B6D4',
+            darkBg: '#0b0f19',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBg text-slate-100 antialiased selection:bg-brandPrimary selection:text-white">
+
+  <!-- Interactive Background Canvas & Floating Blobs -->
+  <div class="bg-canvas-container">
+    <canvas id="particleCanvas"></canvas>
+  </div>
+  <div class="blob-background">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Main Navigation Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" onclick="switchView('landing-view'); return false;" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 p-[2px] shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform duration-300">
+          <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+            <i class="fa-solid fa-graduation-cap text-xl text-cyan-400"></i>
+          </div>
+        </div>
+        <div>
+          <span class="font-heading font-extrabold text-xl tracking-tight text-white block">APEX<span class="text-cyan-400">ACADEMY</span></span>
+          <span class="text-[10px] tracking-widest uppercase text-slate-400 font-semibold block -mt-1">University of Excellence</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-1 bg-white/5 backdrop-blur-md border border-white/10 px-4 py-1.5 rounded-full">
+        <a href="#hero" onclick="switchView('landing-view')" class="px-4 py-2 text-sm font-medium text-slate-200 hover:text-cyan-400 hover:bg-white/10 rounded-full transition-all">Home</a>
+        <a href="#about" onclick="switchView('landing-view')" class="px-4 py-2 text-sm font-medium text-slate-200 hover:text-cyan-400 hover:bg-white/10 rounded-full transition-all">About</a>
+        <a href="#courses" onclick="switchView('landing-view')" class="px-4 py-2 text-sm font-medium text-slate-200 hover:text-cyan-400 hover:bg-white/10 rounded-full transition-all">Courses</a>
+        <a href="#admissions" onclick="switchView('landing-view')" class="px-4 py-2 text-sm font-medium text-slate-200 hover:text-cyan-400 hover:bg-white/10 rounded-full transition-all">Admissions</a>
+        <a href="#faculty" onclick="switchView('landing-view')" class="px-4 py-2 text-sm font-medium text-slate-200 hover:text-cyan-400 hover:bg-white/10 rounded-full transition-all">Faculty</a>
+        <a href="#gallery" onclick="switchView('landing-view')" class="px-4 py-2 text-sm font-medium text-slate-200 hover:text-cyan-400 hover:bg-white/10 rounded-full transition-all">Gallery</a>
+        <a href="#contact" onclick="switchView('landing-view')" class="px-4 py-2 text-sm font-medium text-slate-200 hover:text-cyan-400 hover:bg-white/10 rounded-full transition-all">Contact</a>
+      </nav>
+
+      <!-- Right Action Buttons -->
+      <div class="hidden sm:flex items-center gap-3">
+        <button onclick="switchView('login-view')" class="btn-glass text-sm px-5 py-2.5">
+          <i class="fa-solid fa-right-to-bracket text-cyan-400"></i> Sign In
+        </button>
+        <button onclick="switchView('signup-view')" class="btn-primary text-sm px-6 py-2.5">
+          <i class="fa-solid fa-user-plus"></i> Enroll Now
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 rounded-xl glass-card flex items-center justify-center text-slate-200 hover:text-white">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileDrawer" class="hidden lg:hidden glass-card mx-4 mb-4 p-6 border border-white/20">
+      <div class="flex flex-col gap-3">
+        <a href="#hero" onclick="closeMobileDrawer(); switchView('landing-view');" class="py-2 text-slate-200 font-medium hover:text-cyan-400">Home</a>
+        <a href="#about" onclick="closeMobileDrawer(); switchView('landing-view');" class="py-2 text-slate-200 font-medium hover:text-cyan-400">About Us</a>
+        <a href="#courses" onclick="closeMobileDrawer(); switchView('landing-view');" class="py-2 text-slate-200 font-medium hover:text-cyan-400">Academic Courses</a>
+        <a href="#admissions" onclick="closeMobileDrawer(); switchView('landing-view');" class="py-2 text-slate-200 font-medium hover:text-cyan-400">Admissions 2026</a>
+        <a href="#faculty" onclick="closeMobileDrawer(); switchView('landing-view');" class="py-2 text-slate-200 font-medium hover:text-cyan-400">Faculty</a>
+        <a href="#gallery" onclick="closeMobileDrawer(); switchView('landing-view');" class="py-2 text-slate-200 font-medium hover:text-cyan-400">Campus Gallery</a>
+        <a href="#contact" onclick="closeMobileDrawer(); switchView('landing-view');" class="py-2 text-slate-200 font-medium hover:text-cyan-400">Contact Us</a>
+        <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+          <button onclick="closeMobileDrawer(); switchView('login-view');" class="btn-glass w-full justify-center">Sign In</button>
+          <button onclick="closeMobileDrawer(); switchView('signup-view');" class="btn-primary w-full justify-center">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- APP VIEW 1: LANDING PAGE -->
+  <main id="landing-view" class="page-view active-view relative z-10 pt-20">
+    
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-[92vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7 space-y-8 text-center lg:text-left reveal">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            <span>Admissions Open 2026–2027 • Apply For Scholarships</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1]">
+            Shaping Leaders of <br>
+            <span class="gradient-text">Tomorrow's World</span>
+          </h1>
+
+          <p class="text-slate-300 text-lg sm:text-xl max-w-2xl font-light leading-relaxed mx-auto lg:mx-0">
+            Join a globally recognized institution fostering innovation, cutting-edge research, and industry-led education in an immersive digital campus environment.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <button onclick="openAdmissionModal()" class="btn-primary neon-border-glow w-full sm:w-auto px-8 py-4 text-base">
+              <i class="fa-solid fa-paper-plane"></i> Apply Online Now
+            </button>
+            <button onclick="scrollToSection('courses')" class="btn-glass w-full sm:w-auto px-8 py-4 text-base">
+              <i class="fa-solid fa-compass"></i> Explore Courses
+            </button>
+          </div>
+
+          <!-- Quick Trust Badges -->
+          <div class="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-left">
+            <div class="glass-card p-4 text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-blue-400 count-up" data-target="98">0</p>
+              <p class="text-xs text-slate-400 font-medium mt-1">% Placement Rate</p>
+            </div>
+            <div class="glass-card p-4 text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-purple-400 count-up" data-target="15">0</p>
+              <p class="text-xs text-slate-400 font-medium mt-1">k+ Global Alumni</p>
+            </div>
+            <div class="glass-card p-4 text-center">
+              <p class="text-2xl sm:text-3xl font-extrabold text-cyan-400 count-up" data-target="45">0</p>
+              <p class="text-xs text-slate-400 font-medium mt-1">+ Research Labs</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D Visual & Glass Cards -->
+        <div class="lg:col-span-5 relative flex justify-center items-center reveal">
+          
+          <!-- Outer Decorative Ring -->
+          <div class="absolute w-80 h-80 sm:w-96 sm:h-96 rounded-full border border-blue-500/20 animate-spin" style="animation-duration: 30s;"></div>
+          <div class="absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full border border-purple-500/20 animate-spin" style="animation-duration: 20s; animation-direction: reverse;"></div>
+
+          <!-- Main Interactive Glass Campus Card Mockup -->
+          <div class="relative w-full max-w-md glass-card p-8 rounded-3xl border border-white/30 backdrop-blur-2xl shadow-2xl floating-element">
+            <div class="relative z-10 space-y-6">
+              
+              <!-- Card Header -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-xl shadow-lg">
+                    <i class="fa-solid fa-laptop-code"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-lg text-white">Innovation Campus</h3>
+                    <p class="text-xs text-cyan-300">Live Virtual Hub</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 bg-green-500/20 border border-green-500/40 text-green-400 text-xs rounded-full font-semibold">Active Session</span>
+              </div>
+
+              <!-- Graphic Vector Display -->
+              <div class="w-full h-48 rounded-2xl bg-gradient-to-br from-indigo-900/60 via-purple-900/40 to-slate-900/80 border border-white/10 flex flex-col items-center justify-center p-4 relative overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+                <i class="fa-solid fa-atom text-6xl text-cyan-400 mb-3 animate-pulse"></i>
+                <p class="text-sm font-semibold text-slate-200 z-10">Quantum Computing & AI Lab</p>
+                <span class="text-xs text-slate-400 z-10 mt-1">Classroom #402 • Live Streaming</span>
+                <button onclick="showToast('Connecting to Virtual Campus Tour...', 'info')" class="mt-3 z-10 btn-glass text-xs py-1.5 px-4">
+                  <i class="fa-solid fa-play text-cyan-400"></i> Join Virtual Tour
+                </button>
+              </div>
+
+              <!-- Floating Live Badge 1 -->
+              <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-award text-yellow-400"></i>
+                  <span class="text-xs text-slate-200">QS World Ranking #12</span>
+                </div>
+                <span class="text-xs font-bold text-purple-300">2026 Tier 1</span>
+              </div>
+            </div>
+
+            <!-- Overlapping Floating Glass Badge -->
+            <div class="absolute -bottom-6 -left-6 glass-card p-4 rounded-2xl border border-cyan-500/40 flex items-center gap-3 shadow-xl floating-element-delay bg-slate-900/80 backdrop-blur-xl">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400">
+                <i class="fa-solid fa-user-graduate text-lg"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Enrolled Students</p>
+                <p class="text-sm font-extrabold text-white">24,500+ Active</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Key Statistics Banner Section -->
+    <section class="py-12 border-y border-white/10 bg-slate-950/40 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="flex items-center gap-4 reveal">
+          <div class="w-14 h-14 rounded-2xl glass-card flex items-center justify-center text-blue-400 text-2xl">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <div>
+            <h4 class="text-2xl sm:text-3xl font-extrabold text-white count-up" data-target="120">0</h4>
+            <p class="text-xs text-slate-400">Undergrad & Grad Majors</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 reveal">
+          <div class="w-14 h-14 rounded-2xl glass-card flex items-center justify-center text-purple-400 text-2xl">
+            <i class="fa-solid fa-microscope"></i>
+          </div>
+          <div>
+            <h4 class="text-2xl sm:text-3xl font-extrabold text-white">$<span class="count-up" data-target="45">0</span>M+</h4>
+            <p class="text-xs text-slate-400">Annual Research Grants</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 reveal">
+          <div class="w-14 h-14 rounded-2xl glass-card flex items-center justify-center text-cyan-400 text-2xl">
+            <i class="fa-solid fa-earth-americas"></i>
+          </div>
+          <div>
+            <h4 class="text-2xl sm:text-3xl font-extrabold text-white"><span class="count-up" data-target="85">0</span>+</h4>
+            <p class="text-xs text-slate-400">Global University Partners</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 reveal">
+          <div class="w-14 h-14 rounded-2xl glass-card flex items-center justify-center text-emerald-400 text-2xl">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <div>
+            <h4 class="text-2xl sm:text-3xl font-extrabold text-white"><span class="count-up" data-target="100">0</span>%</h4>
+            <p class="text-xs text-slate-400">Accredited Faculty</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Courses Section -->
+    <section id="courses" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center space-y-4 mb-12 reveal">
+        <span class="px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold uppercase tracking-wider">Top Tier Programs</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold">Explore Featured <span class="gradient-text">Academic Courses</span></h2>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Designed by industry leaders to give you real-world skills, hands-on labs, and global career opportunities.</p>
+        
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-6">
+          <button onclick="filterCourses('all', this)" class="course-tab-btn active btn-primary text-xs sm:text-sm py-2 px-5 rounded-full">All Programs</button>
+          <button onclick="filterCourses('cs', this)" class="course-tab-btn btn-glass text-xs sm:text-sm py-2 px-5 rounded-full">Computer Science & AI</button>
+          <button onclick="filterCourses('business', this)" class="course-tab-btn btn-glass text-xs sm:text-sm py-2 px-5 rounded-full">Business & Management</button>
+          <button onclick="filterCourses('design', this)" class="course-tab-btn btn-glass text-xs sm:text-sm py-2 px-5 rounded-full">UI/UX & Digital Media</button>
+          <button onclick="filterCourses('medical', this)" class="course-tab-btn btn-glass text-xs sm:text-sm py-2 px-5 rounded-full">Medical Sciences</button>
+        </div>
+      </div>
+
+      <!-- Course Grid -->
+      <div id="courseGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Course 1 -->
+        <div class="course-card cs glass-card p-6 rounded-3xl flex flex-col justify-between reveal">
+          <div class="space-y-4">
+            <div class="h-44 rounded-2xl bg-gradient-to-tr from-blue-900 via-indigo-900 to-slate-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
+              <i class="fa-solid fa-brain text-6xl text-cyan-400 group-hover:scale-110 transition-transform duration-300"></i>
+              <span class="absolute top-3 right-3 bg-blue-600/80 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-md">B.Sc. Degree</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span><i class="fa-regular fa-clock text-cyan-400"></i> 4 Years • Full Time</span>
+              <span class="text-yellow-400 font-semibold"><i class="fa-solid fa-star"></i> 4.9 (1.2k)</span>
+            </div>
+            <h3 class="text-xl font-bold text-white hover:text-cyan-300 transition-colors">Artificial Intelligence & Robotics</h3>
+            <p class="text-xs text-slate-300 line-clamp-3">Master machine learning, deep neural networks, autonomous systems, and ethics in AI with hands-on robotics lab projects.</p>
+          </div>
+          <div class="pt-6 border-t border-white/10 flex items-center justify-between mt-4">
+            <div>
+              <span class="text-xs text-slate-400 block">Tuition Fee</span>
+              <span class="text-lg font-extrabold text-cyan-400">$12,500 <span class="text-xs text-slate-400 font-normal">/ yr</span></span>
+            </div>
+            <button onclick="openCourseModal('Artificial Intelligence & Robotics', '4 Years B.Sc. Degree', '$12,500 / yr', 'Master deep learning, neural networks, computer vision, and robotics engineering.')" class="btn-glass text-xs px-4 py-2">
+              Course Details <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-card cs glass-card p-6 rounded-3xl flex flex-col justify-between reveal">
+          <div class="space-y-4">
+            <div class="h-44 rounded-2xl bg-gradient-to-tr from-purple-900 via-indigo-900 to-slate-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
+              <i class="fa-solid fa-shield-halved text-6xl text-purple-400 group-hover:scale-110 transition-transform duration-300"></i>
+              <span class="absolute top-3 right-3 bg-purple-600/80 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-md">M.Sc. Degree</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span><i class="fa-regular fa-clock text-cyan-400"></i> 2 Years • Graduate</span>
+              <span class="text-yellow-400 font-semibold"><i class="fa-solid fa-star"></i> 4.8 (850)</span>
+            </div>
+            <h3 class="text-xl font-bold text-white hover:text-purple-300 transition-colors">Cyber Security & Cloud Architecture</h3>
+            <p class="text-xs text-slate-300 line-clamp-3">Ethical hacking, cloud security protocols, threat mitigation, and enterprise architecture certification prep.</p>
+          </div>
+          <div class="pt-6 border-t border-white/10 flex items-center justify-between mt-4">
+            <div>
+              <span class="text-xs text-slate-400 block">Tuition Fee</span>
+              <span class="text-lg font-extrabold text-purple-400">$14,200 <span class="text-xs text-slate-400 font-normal">/ yr</span></span>
+            </div>
+            <button onclick="openCourseModal('Cyber Security & Cloud Architecture', '2 Years M.Sc. Graduate', '$14,200 / yr', 'Comprehensive ethical hacking, network defense, and cloud security engineering.')" class="btn-glass text-xs px-4 py-2">
+              Course Details <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-card business glass-card p-6 rounded-3xl flex flex-col justify-between reveal">
+          <div class="space-y-4">
+            <div class="h-44 rounded-2xl bg-gradient-to-tr from-emerald-900 via-teal-900 to-slate-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
+              <i class="fa-solid fa-chart-line text-6xl text-emerald-400 group-hover:scale-110 transition-transform duration-300"></i>
+              <span class="absolute top-3 right-3 bg-emerald-600/80 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-md">MBA</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span><i class="fa-regular fa-clock text-cyan-400"></i> 2 Years • Executive</span>
+              <span class="text-yellow-400 font-semibold"><i class="fa-solid fa-star"></i> 5.0 (2.1k)</span>
+            </div>
+            <h3 class="text-xl font-bold text-white hover:text-emerald-300 transition-colors">Global Executive MBA & FinTech</h3>
+            <p class="text-xs text-slate-300 line-clamp-3">Strategic leadership, financial technology, blockchain economies, global market expansion, and venture building.</p>
+          </div>
+          <div class="pt-6 border-t border-white/10 flex items-center justify-between mt-4">
+            <div>
+              <span class="text-xs text-slate-400 block">Tuition Fee</span>
+              <span class="text-lg font-extrabold text-emerald-400">$18,000 <span class="text-xs text-slate-400 font-normal">/ yr</span></span>
+            </div>
+            <button onclick="openCourseModal('Global Executive MBA & FinTech', '2 Years Executive MBA', '$18,000 / yr', 'Top-rated business administration program focusing on FinTech, venture capital, and leadership.')" class="btn-glass text-xs px-4 py-2">
+              Course Details <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Course 4 -->
+        <div class="course-card design glass-card p-6 rounded-3xl flex flex-col justify-between reveal">
+          <div class="space-y-4">
+            <div class="h-44 rounded-2xl bg-gradient-to-tr from-pink-900 via-purple-900 to-slate-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
+              <i class="fa-solid fa-wand-magic-sparkles text-6xl text-pink-400 group-hover:scale-110 transition-transform duration-300"></i>
+              <span class="absolute top-3 right-3 bg-pink-600/80 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-md">B.Des</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span><i class="fa-regular fa-clock text-cyan-400"></i> 3 Years • Full Time</span>
+              <span class="text-yellow-400 font-semibold"><i class="fa-solid fa-star"></i> 4.9 (940)</span>
+            </div>
+            <h3 class="text-xl font-bold text-white hover:text-pink-300 transition-colors">Digital Product Design & UX Research</h3>
+            <p class="text-xs text-slate-300 line-clamp-3">UI/UX systems, visual design principles, interactive prototyping, spatial computing, and usability engineering.</p>
+          </div>
+          <div class="pt-6 border-t border-white/10 flex items-center justify-between mt-4">
+            <div>
+              <span class="text-xs text-slate-400 block">Tuition Fee</span>
+              <span class="text-lg font-extrabold text-pink-400">$11,000 <span class="text-xs text-slate-400 font-normal">/ yr</span></span>
+            </div>
+            <button onclick="openCourseModal('Digital Product Design & UX Research', '3 Years Bachelor of Design', '$11,000 / yr', 'Become an expert product designer crafting world-class digital user experiences.')" class="btn-glass text-xs px-4 py-2">
+              Course Details <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Course 5 -->
+        <div class="course-card medical glass-card p-6 rounded-3xl flex flex-col justify-between reveal">
+          <div class="space-y-4">
+            <div class="h-44 rounded-2xl bg-gradient-to-tr from-cyan-900 via-blue-900 to-slate-900 border border-white/10 flex items-center justify-center relative overflow-hidden group">
+              <i class="fa-solid fa-dna text-6xl text-cyan-300 group-hover:scale-110 transition-transform duration-300"></i>
+              <span class="absolute top-3 right-3 bg-cyan-600/80 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-md">Biomedical</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span><i class="fa-regular fa-clock text-cyan-400"></i> 4 Years • Clinical</span>
+              <span class="text-yellow-400 font-semibold"><i class="fa-solid fa-star"></i> 4.9 (1.5k)</span>
+            </div>
+            <h3 class="text-xl font-bold text-white hover:text-cyan-300 transition-colors">Biomedical Engineering & Genomics</h3>
+            <p class="text-xs text-slate-300 line-clamp-3">Genomics sequencing, bio-robotics, medical diagnostic devices, and clinical tissue engineering innovation.</p>
+          </div>
+          <div class="pt-6 border-t border-white/10 flex items-center justify-between mt-4">
+            <div>
+              <span class="text-xs text-slate-400 block">Tuition Fee</span>
+              <span class="text-lg font-extrabold text-cyan-300">$15,800 <span class="text-xs text-slate-400 font-normal">/ yr</span></span>
+            </div>
+            <button onclick="openCourseModal('Biomedical Engineering & Genomics', '4 Years Clinical B.E.', '$15,800 / yr', 'State-of-the-art medical technology development, gene editing, and bio-device engineering.')" class="btn-glass text-xs px-4 py-2">
+              Course Details <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Campus Life & About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="glass-card p-8 sm:p-12 rounded-3xl relative overflow-hidden border border-white/20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-6 space-y-6 reveal">
+            <span class="px-4 py-1.5 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-xs font-semibold uppercase tracking-wider">Campus Life & Facilities</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold">A Vibrant Environment Built For <span class="gradient-text-primary">Discovery & Growth</span></h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              At Apex Academy, education extends beyond the lecture hall. Our 150-acre smart campus features futuristic research centers, digital libraries, recreational arenas, and vibrant student incubator communities.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
+                <i class="fa-solid fa-bolt text-yellow-400 text-2xl"></i>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Innovation Incubator</h4>
+                  <p class="text-xs text-slate-400">Startup Seed Funding</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
+                <i class="fa-solid fa-dumbbell text-cyan-400 text-2xl"></i>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Sports Complex</h4>
+                  <p class="text-xs text-slate-400">Olympic Standard</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
+                <i class="fa-solid fa-book-bookmark text-purple-400 text-2xl"></i>
+                <div>
+                  <h4 class="font-bold text-sm text-white">24/7 Digital Library</h4>
+                  <p class="text-xs text-slate-400">100k+ E-Journals</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
+                <i class="fa-solid fa-laptop-house text-emerald-400 text-2xl"></i>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Smart Hostels</h4>
+                  <p class="text-xs text-slate-400">High-speed Fiber WiFi</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative reveal">
+            <div class="w-full h-80 sm:h-96 rounded-3xl bg-gradient-to-br from-blue-900/60 via-purple-900/40 to-slate-950 border border-white/20 flex flex-col items-center justify-center p-6 relative overflow-hidden group shadow-2xl">
+              <div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-700" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1000&q=80');"></div>
+              <div class="relative z-10 text-center space-y-4">
+                <button onclick="showToast('Loading 360° VR Campus Tour...', 'info')" class="w-20 h-20 rounded-full bg-cyan-500/30 border border-cyan-400 backdrop-blur-md flex items-center justify-center text-cyan-300 text-2xl hover:scale-110 transition-transform shadow-lg shadow-cyan-500/50 mx-auto">
+                  <i class="fa-solid fa-play ml-1"></i>
+                </button>
+                <h3 class="text-xl font-bold text-white">Take a 360° Virtual Campus Tour</h3>
+                <p class="text-xs text-slate-300 max-w-sm mx-auto">Walk through our lecture halls, robotic labs, and athletic fields right from your browser.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Faculty & Department Leaders Section -->
+    <section id="faculty" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center space-y-4 mb-16 reveal">
+        <span class="px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider">World-Class Mentors</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold">Learn From <span class="gradient-text">Renowned Faculty</span></h2>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Academics, researchers, and tech pioneers dedicated to student success and groundbreaking discoveries.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Faculty 1 -->
+        <div class="glass-card p-6 rounded-3xl text-center space-y-4 reveal group">
+          <div class="w-28 h-28 mx-auto rounded-full p-1 bg-gradient-to-tr from-cyan-400 to-blue-600 shadow-xl group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
+              <i class="fa-solid fa-user-doctor text-4xl text-cyan-400"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Dr. Elena Rostova</h3>
+            <p class="text-xs text-cyan-400 font-semibold">Head of Artificial Intelligence</p>
+            <p class="text-[11px] text-slate-400 mt-1">Ph.D. Stanford University • Ex-Google Research</p>
+          </div>
+          <div class="flex justify-center gap-3 pt-2">
+            <a href="#" onclick="showToast('Faculty Profile: Dr. Elena Rostova', 'info'); return false;" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:bg-white/20"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+            <a href="#" onclick="showToast('Email sent to Dr. Elena', 'success'); return false;" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:bg-white/20"><i class="fa-solid fa-envelope text-xs"></i></a>
+          </div>
+        </div>
+
+        <!-- Faculty 2 -->
+        <div class="glass-card p-6 rounded-3xl text-center space-y-4 reveal group">
+          <div class="w-28 h-28 mx-auto rounded-full p-1 bg-gradient-to-tr from-purple-400 to-indigo-600 shadow-xl group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
+              <i class="fa-solid fa-user-tie text-4xl text-purple-400"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Prof. Marcus Vance</h3>
+            <p class="text-xs text-purple-400 font-semibold">Dean of Business & FinTech</p>
+            <p class="text-[11px] text-slate-400 mt-1">MBA Harvard • 15+ Yrs Wall Street Advisor</p>
+          </div>
+          <div class="flex justify-center gap-3 pt-2">
+            <a href="#" onclick="showToast('Faculty Profile: Prof. Marcus Vance', 'info'); return false;" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300 hover:text-purple-400 hover:bg-white/20"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+            <a href="#" onclick="showToast('Email sent to Prof. Marcus', 'success'); return false;" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300 hover:text-purple-400 hover:bg-white/20"><i class="fa-solid fa-envelope text-xs"></i></a>
+          </div>
+        </div>
+
+        <!-- Faculty 3 -->
+        <div class="glass-card p-6 rounded-3xl text-center space-y-4 reveal group">
+          <div class="w-28 h-28 mx-auto rounded-full p-1 bg-gradient-to-tr from-pink-400 to-rose-600 shadow-xl group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
+              <i class="fa-solid fa-user-gear text-4xl text-pink-400"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Dr. Sophia Lin</h3>
+            <p class="text-xs text-pink-400 font-semibold">Director of UX Design Lab</p>
+            <p class="text-[11px] text-slate-400 mt-1">M.Des MIT Media Lab • Apple Design Fellow</p>
+          </div>
+          <div class="flex justify-center gap-3 pt-2">
+            <a href="#" onclick="showToast('Faculty Profile: Dr. Sophia Lin', 'info'); return false;" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300 hover:text-pink-400 hover:bg-white/20"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+            <a href="#" onclick="showToast('Email sent to Dr. Sophia', 'success'); return false;" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300 hover:text-pink-400 hover:bg-white/20"><i class="fa-solid fa-envelope text-xs"></i></a>
+          </div>
+        </div>
+
+        <!-- Faculty 4 -->
+        <div class="glass-card p-6 rounded-3xl text-center space-y-4 reveal group">
+          <div class="w-28 h-28 mx-auto rounded-full p-1 bg-gradient-to-tr from-emerald-400 to-teal-600 shadow-xl group-hover:scale-105 transition-transform">
+            <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
+              <i class="fa-solid fa-user-astronaut text-4xl text-emerald-400"></i>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Dr. Arthur Pendelton</h3>
+            <p class="text-xs text-emerald-400 font-semibold">Chair of Biomedical Engineering</p>
+            <p class="text-[11px] text-slate-400 mt-1">Ph.D. Oxford • 30+ Published Patents</p>
+          </div>
+          <div class="flex justify-center gap-3 pt-2">
+            <a href="#" onclick="showToast('Faculty Profile: Dr. Arthur', 'info'); return false;" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:bg-white/20"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+            <a href="#" onclick="showToast('Email sent to Dr. Arthur', 'success'); return false;" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:bg-white/20"><i class="fa-solid fa-envelope text-xs"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Photo & Video Campus Gallery Section -->
+    <section id="gallery" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center space-y-4 mb-16 reveal">
+        <span class="px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold uppercase tracking-wider">Visual Life</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold">Campus <span class="gradient-text">Gallery & Events</span></h2>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Moments captured across our labs, hackathons, sports tournaments, and graduation ceremonies.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <div onclick="openLightbox('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80', 'Student Collaborative Study Hub')" class="glass-card rounded-3xl overflow-hidden cursor-pointer group relative h-64 reveal">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Students Studying" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+            <div>
+              <p class="font-bold text-sm">Study Lounge & Innovation Commons</p>
+              <span class="text-xs text-cyan-300">Campus Facilities</span>
+            </div>
+            <i class="fa-solid fa-expand text-lg text-cyan-400"></i>
+          </div>
+        </div>
+
+        <div onclick="openLightbox('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80', 'Annual Tech & Robotics Hackathon 2026')" class="glass-card rounded-3xl overflow-hidden cursor-pointer group relative h-64 reveal">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Robotics Hackathon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+            <div>
+              <p class="font-bold text-sm">Global Student Hackathon</p>
+              <span class="text-xs text-purple-300">Events & Tech</span>
+            </div>
+            <i class="fa-solid fa-expand text-lg text-purple-400"></i>
+          </div>
+        </div>
+
+        <div onclick="openLightbox('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80', 'Architectural University Grand Hall')" class="glass-card rounded-3xl overflow-hidden cursor-pointer group relative h-64 reveal">
+          <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80" alt="University Hall" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+          <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+            <div>
+              <p class="font-bold text-sm">Main Academic Quad</p>
+              <span class="text-xs text-emerald-300">Architecture</span>
+            </div>
+            <i class="fa-solid fa-expand text-lg text-emerald-400"></i>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Admissions Section & CTA -->
+    <section id="admissions" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="glass-card p-8 sm:p-14 rounded-3xl relative overflow-hidden neon-border-glow">
+        <div class="max-w-3xl space-y-6">
+          <span class="px-4 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-semibold uppercase tracking-wider">Fast-Track Admissions</span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Ready to Begin Your Journey at Apex Academy?</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Our streamlined digital admission process takes less than 15 minutes. Financial aid, merit scholarships, and global visa assistance are available for eligible candidates.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-center">
+              <span class="w-8 h-8 rounded-full bg-blue-500 text-white font-bold inline-flex items-center justify-center mb-2">1</span>
+              <h4 class="font-bold text-sm text-white">Submit App</h4>
+              <p class="text-[11px] text-slate-400 mt-1">Fill out online credentials</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-center">
+              <span class="w-8 h-8 rounded-full bg-purple-500 text-white font-bold inline-flex items-center justify-center mb-2">2</span>
+              <h4 class="font-bold text-sm text-white">Scholarship Review</h4>
+              <p class="text-[11px] text-slate-400 mt-1">Automated grant scoring</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 text-center">
+              <span class="w-8 h-8 rounded-full bg-cyan-500 text-white font-bold inline-flex items-center justify-center mb-2">3</span>
+              <h4 class="font-bold text-sm text-white">Receive Offer</h4>
+              <p class="text-[11px] text-slate-400 mt-1">Instant digital portal access</p>
+            </div>
+          </div>
+
+          <div class="pt-6 flex flex-wrap items-center gap-4">
+            <button onclick="openAdmissionModal()" class="btn-primary px-8 py-4 text-base">
+              Start Application Wizard <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+            <button onclick="switchView('signup-view')" class="btn-glass px-8 py-4 text-base">
+              Create Student Account
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Testimonials Section -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center space-y-4 mb-16 reveal">
+        <span class="px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-semibold uppercase tracking-wider">Alumni Voices</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold">What Our <span class="gradient-text">Students Say</span></h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="glass-card p-8 rounded-3xl space-y-6 reveal">
+          <div class="flex items-center gap-1 text-yellow-400">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-slate-300 text-sm italic">"The AI lab resources at Apex Academy allowed me to publish my first research paper before graduating. I received 3 job offers before commencement!"</p>
+          <div class="flex items-center gap-4 pt-4 border-t border-white/10">
+            <div class="w-12 h-12 rounded-full bg-blue-500/30 border border-blue-400 flex items-center justify-center font-bold text-blue-300">
+              JS
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white">Jason Sterling</h4>
+              <p class="text-xs text-slate-400">AI Graduate '25 • Software Engineer @ Meta</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl space-y-6 reveal">
+          <div class="flex items-center gap-1 text-yellow-400">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-slate-300 text-sm italic">"The faculty mentorship and startup seed incubator transformed my side project into a funded FinTech startup with $500k in angel investment."</p>
+          <div class="flex items-center gap-4 pt-4 border-t border-white/10">
+            <div class="w-12 h-12 rounded-full bg-purple-500/30 border border-purple-400 flex items-center justify-center font-bold text-purple-300">
+              AR
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white">Amara Patel</h4>
+              <p class="text-xs text-slate-400">MBA '24 • Founder @ PayPulse</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl space-y-6 reveal">
+          <div class="flex items-center gap-1 text-yellow-400">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-slate-300 text-sm italic">"The glassmorphic online portal and digital library made studying seamless whether I was on campus or traveling for design competitions."</p>
+          <div class="flex items-center gap-4 pt-4 border-t border-white/10">
+            <div class="w-12 h-12 rounded-full bg-pink-500/30 border border-pink-400 flex items-center justify-center font-bold text-pink-300">
+              KL
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white">Kai Lawrence</h4>
+              <p class="text-xs text-slate-400">B.Des '25 • Product Designer @ Figma</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Interactive Contact Section -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <div class="lg:col-span-5 space-y-8 reveal">
+          <div>
+            <span class="px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider">Get In Touch</span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold mt-3">We Are Here To <span class="gradient-text">Help You</span></h2>
+            <p class="text-slate-400 text-sm sm:text-base mt-2">Have questions about admissions, campus visits, or financial aid? Our counseling team is available 24/7.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-white">Campus Address</h4>
+                <p class="text-xs text-slate-400">100 Innovation Boulevard, Tech District, CA 94103</p>
+              </div>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-white">Admissions Hotline</h4>
+                <p class="text-xs text-slate-400">+1 (800) 456-APEX • Mon-Fri 8am-6pm</p>
+              </div>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-white">Email Support</h4>
+                <p class="text-xs text-slate-400">admissions@apexacademy.edu</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal">
+          <form id="contactForm" onsubmit="handleContactSubmit(event)" class="glass-card p-8 sm:p-10 rounded-3xl space-y-6 border border-white/20">
+            <h3 class="text-2xl font-bold text-white">Send Us a Message</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class="text-xs font-semibold text-slate-300">Your Full Name</label>
+                <input type="text" required placeholder="John Doe" class="glass-input w-full">
+              </div>
+              <div class="space-y-2">
+                <label class="text-xs font-semibold text-slate-300">Email Address</label>
+                <input type="email" required placeholder="john@example.com" class="glass-input w-full">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class="text-xs font-semibold text-slate-300">Phone Number</label>
+                <input type="tel" placeholder="+1 (555) 000-0000" class="glass-input w-full">
+              </div>
+              <div class="space-y-2">
+                <label class="text-xs font-semibold text-slate-300">Inquiry Program</label>
+                <select class="glass-input w-full bg-slate-900 text-slate-200">
+                  <option value="cs">Artificial Intelligence & CS</option>
+                  <option value="business">Business & MBA</option>
+                  <option value="design">UI/UX Product Design</option>
+                  <option value="medical">Biomedical Engineering</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-xs font-semibold text-slate-300">Your Message</label>
+              <textarea rows="4" required placeholder="Tell us about your academic goals..." class="glass-input w-full"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-4 text-base">
+              Send Message <i class="fa-solid fa-paper-plane ml-2"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-slate-950/80 backdrop-blur-xl py-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white text-lg font-bold">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="font-heading font-extrabold text-xl tracking-tight text-white">APEX<span class="text-cyan-400">ACADEMY</span></span>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+            Empowering students worldwide with accredited degree programs, futuristic research facilities, and global career pathways.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-slate-300 hover:text-cyan-400"><i class="fa-brands fa-twitter text-sm"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-slate-300 hover:text-cyan-400"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-slate-300 hover:text-cyan-400"><i class="fa-brands fa-instagram text-sm"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full glass-card flex items-center justify-center text-slate-300 hover:text-cyan-400"><i class="fa-brands fa-youtube text-sm"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm text-white mb-4">Academic Programs</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#courses" onclick="switchView('landing-view')" class="hover:text-cyan-400 transition-colors">Computer Science & AI</a></li>
+            <li><a href="#courses" onclick="switchView('landing-view')" class="hover:text-cyan-400 transition-colors">Cyber Security Master's</a></li>
+            <li><a href="#courses" onclick="switchView('landing-view')" class="hover:text-cyan-400 transition-colors">Executive MBA</a></li>
+            <li><a href="#courses" onclick="switchView('landing-view')" class="hover:text-cyan-400 transition-colors">Digital Product Design</a></li>
+            <li><a href="#courses" onclick="switchView('landing-view')" class="hover:text-cyan-400 transition-colors">Biomedical Genomics</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm text-white mb-4">Quick Links</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#about" onclick="switchView('landing-view')" class="hover:text-cyan-400 transition-colors">About Our Campus</a></li>
+            <li><a href="#admissions" onclick="switchView('landing-view')" class="hover:text-cyan-400 transition-colors">Scholarships & Grants</a></li>
+            <li><a href="#faculty" onclick="switchView('landing-view')" class="hover:text-cyan-400 transition-colors">Faculty Directory</a></li>
+            <li><a href="#gallery" onclick="switchView('landing-view')" class="hover:text-cyan-400 transition-colors">Campus Events</a></li>
+            <li><a href="#" onclick="switchView('login-view')" class="hover:text-cyan-400 transition-colors">Student Portal Login</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-sm text-white mb-4">Newsletter</h4>
+          <p class="text-xs text-slate-400 mb-3">Subscribe for admissions updates and event alerts.</p>
+          <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2">
+            <input type="email" required placeholder="Enter email..." class="glass-input w-full text-xs py-2.5">
+            <button type="submit" class="btn-primary w-full text-xs py-2.5">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="max-w-7xl mx-auto pt-12 mt-12 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>© 2026 Apex Academy University. All Rights Reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" onclick="showToast('Privacy Policy viewed', 'info'); return false;" class="hover:text-slate-300">Privacy Policy</a>
+          <a href="#" onclick="showToast('Terms of Service viewed', 'info'); return false;" class="hover:text-slate-300">Terms of Service</a>
+          <a href="#" onclick="showToast('Campus Safety viewed', 'info'); return false;" class="hover:text-slate-300">Campus Safety</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+
+  <!-- APP VIEW 2: LOGIN PAGE -->
+  <main id="login-view" class="page-view min-h-screen relative z-10 pt-24 pb-16 px-4 flex items-center justify-center">
+    <div class="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 glass-card p-4 sm:p-8 rounded-3xl border border-white/20 shadow-2xl">
+      
+      <!-- Left Visual Panel -->
+      <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-blue-900/80 via-purple-900/60 to-slate-950 p-8 flex flex-col justify-between border border-white/10 relative overflow-hidden min-h-[380px]">
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-cyan-500/20 blur-3xl"></div>
+        
+        <div>
+          <button onclick="switchView('landing-view')" class="btn-glass text-xs py-1.5 px-4 mb-6">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+          </button>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Student & Portal Access</h2>
+          <p class="text-xs text-slate-300 mt-2">Manage course registrations, grades, e-learning modules, and campus fees in your unified glass dashboard.</p>
+        </div>
+
+        <div class="space-y-3 pt-6">
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+            <i class="fa-solid fa-shield-check text-cyan-400 text-lg"></i>
+            <span class="text-xs text-slate-200">256-Bit Encrypted Portal</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+            <i class="fa-solid fa-book-sparkles text-purple-400 text-lg"></i>
+            <span class="text-xs text-slate-200">Live Course Materials</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Glass Login Form -->
+      <div class="lg:col-span-7 p-4 sm:p-6 space-y-6">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Sign In to Your Account</h3>
+          <p class="text-xs text-slate-400 mt-1">Enter your registered email address and password</p>
+        </div>
+
+        <!-- Social Logins -->
+        <div class="grid grid-cols-2 gap-4">
+          <button onclick="handleSocialLogin('Google')" class="btn-glass text-xs py-3 w-full justify-center">
+            <i class="fa-brands fa-google text-red-400"></i> Google
+          </button>
+          <button onclick="handleSocialLogin('Microsoft')" class="btn-glass text-xs py-3 w-full justify-center">
+            <i class="fa-brands fa-microsoft text-blue-400"></i> Microsoft
+          </button>
+        </div>
+
+        <div class="relative flex items-center justify-center">
+          <div class="border-t border-white/10 w-full"></div>
+          <span class="bg-slate-900 px-3 text-[11px] text-slate-400 absolute">OR EMAIL SIGN IN</span>
+        </div>
+
+        <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300">Institutional Email</label>
+            <div class="relative">
+              <i class="fa-solid fa-envelope absolute left-4 top-4 text-slate-400 text-sm"></i>
+              <input type="email" required placeholder="student@apexacademy.edu" class="glass-input w-full pl-11">
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between items-center">
+              <label class="text-xs font-semibold text-slate-300">Password</label>
+              <a href="#" onclick="showToast('Password reset link sent to email', 'info'); return false;" class="text-xs text-cyan-400 hover:underline">Forgot Password?</a>
+            </div>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-4 top-4 text-slate-400 text-sm"></i>
+              <input type="password" id="loginPasswordInput" required placeholder="••••••••" class="glass-input w-full pl-11 pr-11">
+              <button type="button" onclick="togglePasswordVisibility('loginPasswordInput', this)" class="absolute right-4 top-3.5 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+              <input type="checkbox" class="rounded bg-white/10 border-white/20 text-blue-600 focus:ring-0">
+              Remember me on this browser
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary w-full py-4 text-sm font-bold">
+            Sign In To Dashboard <i class="fa-solid fa-right-to-bracket ml-2"></i>
+          </button>
+        </form>
+
+        <p class="text-center text-xs text-slate-400 pt-2">
+          Don't have an account yet? 
+          <a href="#" onclick="switchView('signup-view'); return false;" class="text-cyan-400 font-bold hover:underline">Register New Student</a>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- APP VIEW 3: SIGN UP PAGE -->
+  <main id="signup-view" class="page-view min-h-screen relative z-10 pt-24 pb-16 px-4 flex items-center justify-center">
+    <div class="max-w-2xl w-full glass-card p-6 sm:p-10 rounded-3xl border border-white/20 shadow-2xl space-y-6">
+      
+      <div class="flex items-center justify-between">
+        <div>
+          <button onclick="switchView('landing-view')" class="btn-glass text-xs py-1.5 px-3 mb-2">
+            <i class="fa-solid fa-arrow-left"></i> Home
+          </button>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Student Registration</h2>
+          <p class="text-xs text-slate-400 mt-1">Create your Apex Academy credentials</p>
+        </div>
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-400 to-blue-600 flex items-center justify-center text-white text-xl">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+      </div>
+
+      <form id="signupForm" onsubmit="handleSignupSubmit(event)" class="space-y-4">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300">Full Name</label>
+            <input type="text" required placeholder="Alex Johnson" class="glass-input w-full">
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300">Email Address</label>
+            <input type="email" required placeholder="alex@example.com" class="glass-input w-full">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300">Phone Number</label>
+            <input type="tel" required placeholder="+1 (555) 019-2834" class="glass-input w-full">
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300">Student ID / Reg No.</label>
+            <input type="text" required placeholder="APX-2026-9041" class="glass-input w-full">
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-slate-300">Account Role</label>
+          <select class="glass-input w-full bg-slate-900 text-slate-200">
+            <option value="undergrad">Undergraduate Student</option>
+            <option value="postgrad">Postgraduate Student</option>
+            <option value="faculty">Faculty / Instructor</option>
+            <option value="parent">Parent / Guardian</option>
+          </select>
+        </div>
+
+        <!-- Password Inputs with Real-Time Strength Meter -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300">Create Password</label>
+            <input type="password" id="signupPassword" oninput="checkPasswordStrength(this.value)" required placeholder="••••••••" class="glass-input w-full">
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300">Confirm Password</label>
+            <input type="password" id="confirmPassword" required placeholder="••••••••" class="glass-input w-full">
+          </div>
+        </div>
+
+        <!-- Live Password Strength Bar -->
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] text-slate-400">
+            <span>Password Strength:</span>
+            <span id="strengthText" class="font-bold text-slate-300">Enter Password</span>
+          </div>
+          <div class="strength-bar-container">
+            <div id="strengthBar" class="strength-bar"></div>
+          </div>
+          <p class="text-[10px] text-slate-500 mt-1">Must contain at least 8 characters, 1 uppercase, 1 number, & 1 symbol.</p>
+        </div>
+
+        <label class="flex items-start gap-2 cursor-pointer text-xs text-slate-300 pt-2">
+          <input type="checkbox" required class="mt-0.5 rounded bg-white/10 border-white/20 text-blue-600">
+          <span>I agree to the <a href="#" onclick="showToast('Terms of Service opened', 'info'); return false;" class="text-cyan-400 underline">Terms of Service</a> and <a href="#" onclick="showToast('Privacy Policy opened', 'info'); return false;" class="text-cyan-400 underline">Privacy Policy</a> of Apex Academy.</span>
+        </label>
+
+        <button type="submit" class="btn-primary w-full py-4 text-sm font-bold">
+          Complete Registration <i class="fa-solid fa-user-check ml-2"></i>
+        </button>
+      </form>
+
+      <p class="text-center text-xs text-slate-400">
+        Already have an account? 
+        <a href="#" onclick="switchView('login-view'); return false;" class="text-cyan-400 font-bold hover:underline">Sign In Here</a>
+      </p>
+
+    </div>
+  </main>
+
+
+  <!-- MODALS -->
+
+  <!-- Course Quick Details Modal -->
+  <div id="courseModal" class="modal-overlay">
+    <div class="glass-card max-w-lg w-full mx-4 p-8 rounded-3xl border border-white/20 relative space-y-6">
+      <button onclick="closeModal('courseModal')" class="absolute top-6 right-6 text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 text-xs rounded-full font-semibold inline-block" id="modalCourseBadge">B.Sc. Degree</span>
+      <h3 class="text-2xl font-bold text-white" id="modalCourseTitle">Course Name</h3>
+      <p class="text-sm text-slate-300 leading-relaxed" id="modalCourseDesc">Course description details...</p>
+      
+      <div class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10">
+        <div>
+          <span class="text-xs text-slate-400 block">Annual Tuition</span>
+          <span class="text-xl font-extrabold text-cyan-400" id="modalCoursePrice">$12,500</span>
+        </div>
+        <span class="text-xs text-green-400 bg-green-500/10 px-3 py-1 rounded-full border border-green-500/30">Scholarships Available</span>
+      </div>
+
+      <div class="flex gap-4 pt-2">
+        <button onclick="closeModal('courseModal'); switchView('signup-view');" class="btn-primary w-full py-3">Apply For Course</button>
+        <button onclick="closeModal('courseModal'); showToast('Syllabus PDF sent to your email', 'success');" class="btn-glass w-full py-3">Download Syllabus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admission Wizard Modal -->
+  <div id="admissionModal" class="modal-overlay">
+    <div class="glass-card max-w-xl w-full mx-4 p-8 rounded-3xl border border-white/20 relative space-y-6">
+      <button onclick="closeModal('admissionModal')" class="absolute top-6 right-6 text-slate-400 hover:text-white text-lg">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-white">Admissions Eligibility Calculator</h3>
+          <p class="text-xs text-cyan-300">Instant Estimate & Grant Score</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div class="space-y-1">
+          <label class="font-semibold text-slate-300">Your Highest Qualification</label>
+          <select class="glass-input w-full bg-slate-900">
+            <option>High School Diploma / A-Levels</option>
+            <option>Bachelor's Degree</option>
+            <option>Master's Degree</option>
+          </select>
+        </div>
+        <div class="space-y-1">
+          <label class="font-semibold text-slate-300">GPA / Percentage</label>
+          <input type="text" placeholder="e.g. 3.8 GPA or 90%" class="glass-input w-full">
+        </div>
+        <div class="space-y-1">
+          <label class="font-semibold text-slate-300">Preferred Field of Study</label>
+          <select class="glass-input w-full bg-slate-900">
+            <option>Computer Science & Artificial Intelligence</option>
+            <option>Business & Executive MBA</option>
+            <option>UI/UX Product Design</option>
+            <option>Biomedical Genomics</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="closeModal('admissionModal'); showToast('Congratulations! You qualify for a 35% Merit Scholarship!', 'success');" class="btn-primary w-full py-3.5">
+        Calculate Eligibility & Scholarship
+      </button>
+    </div>
+  </div>
+
+  <!-- Lightbox Gallery Modal -->
+  <div id="lightboxModal" class="modal-overlay">
+    <div class="max-w-4xl w-full mx-4 relative flex flex-col items-center">
+      <button onclick="closeModal('lightboxModal')" class="absolute -top-12 right-0 text-white text-2xl hover:text-cyan-400">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="Expanded View" class="w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl border border-white/20">
+      <p id="lightboxCaption" class="mt-4 text-sm font-semibold text-slate-200 text-center"></p>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
